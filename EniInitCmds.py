@@ -4,10 +4,12 @@ import xml.etree.ElementTree as ET
 STARTUP_TRANSITIONS = ('II', 'IP', 'PS', 'SO')
 
 CMD_NAMES = {
+    0: 'NOP',
     1: 'APRD', 2: 'APWR', 3: 'APRW',
     4: 'FPRD', 5: 'FPWR', 6: 'FPRW',
     7: 'BRD',  8: 'BWR',  9: 'BRW',
     10: 'LRD', 11: 'LWR', 12: 'LRW',
+    13: 'ARMW', 14: 'FRMW',
 }
 
 # Common EtherCAT Slave Controller (ESC) Register Addresses (ETG.1000)
