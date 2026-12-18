@@ -261,6 +261,10 @@ with open(args.output_filename, 'wt', encoding='UTF-8') as h_file:
         if 'SubIndex0' != sub_name:
             object_names.append(object_cpp_name(namespace, sub_name))
             object_count = object_count + 1
+    if '' != namespace:
+        print(f'}} // {namespace}', file=h_file)
+        namespace = '' # back in the outer (CANopen) namespace
+        indent = ''
     h_file.write(f'\nconstexpr std::array<ObjectAddress, {object_count}> objectAddresses{{\n   ');
     h_file.write(',\n   '.join(object_names))
     h_file.write('\n};\n');
